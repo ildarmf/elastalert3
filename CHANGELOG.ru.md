@@ -11,7 +11,7 @@
 
 ## 1.2 · Управление очередью и срок хранения
 
-Слияние 18 декабря 2026 · [PR #4](https://github.com/ildarmf/elastalert2/pull/4) · [Изменения с 1.1](https://github.com/ildarmf/elastalert3/compare/a7f3e67...064e944)
+Слияние 18 декабря 2026 · [PR #4](https://github.com/ildarmf/elastalert2/pull/4) · [Изменения с 1.1](https://github.com/ildarmf/elastalert3/compare/166c79bc38...d1b628110c)
 
 ### Добавили
 
@@ -25,7 +25,7 @@
 
 ## 1.1 · Сохранение очереди Telegram при перезапуске
 
-Слияние 17 декабря 2026 · [PR #2](https://github.com/ildarmf/elastalert2/pull/2) · [Изменения с 1.0](https://github.com/ildarmf/elastalert3/compare/99c93a0...a7f3e67) · [Двуязычная документация в PR #3](https://github.com/ildarmf/elastalert2/pull/3)
+Слияние 17 декабря 2026 · [PR #2](https://github.com/ildarmf/elastalert2/pull/2) · [Изменения с 1.0](https://github.com/ildarmf/elastalert3/compare/85b6f0f004...166c79bc38) · [Двуязычная документация в PR #3](https://github.com/ildarmf/elastalert2/pull/3)
 
 ### Добавили
 
@@ -45,7 +45,7 @@
 
 ## 1.0 · Таймауты и повторная отправка в Telegram
 
-Слияние 17 декабря 2026 · [PR #1](https://github.com/ildarmf/elastalert2/pull/1) · [Изменения относительно ElastAlert 2](https://github.com/ildarmf/elastalert3/compare/0558084...99c93a0)
+Слияние 17 декабря 2026 · [PR #1](https://github.com/ildarmf/elastalert2/pull/1) · [Изменения относительно ElastAlert 2](https://github.com/ildarmf/elastalert3/compare/08537c15ef...85b6f0f004)
 
 ### Добавили и исправили
 

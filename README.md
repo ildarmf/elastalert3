@@ -104,7 +104,7 @@ Start 1.2 once to upgrade an existing 1.1 database before using the CLI.
 
 ## What changed
 
-The comparison uses [the original code at 0558084](https://github.com/jertel/elastalert2/tree/0558084) and [the changes through 1.1](https://github.com/ildarmf/elastalert3/compare/0558084...a7f3e67).
+The comparison uses [the original code at 0558084](https://github.com/jertel/elastalert2/tree/0558084) and [the changes through 1.1](https://github.com/ildarmf/elastalert3/compare/08537c15ef...166c79bc38).
 
 | Area | ElastAlert 2 at the baseline | ElastAlert3 1.1 |
 | --- | --- | --- |

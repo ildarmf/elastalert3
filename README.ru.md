@@ -105,7 +105,7 @@ telegram_outbox_max_age:
 
 ## Что изменилось
 
-Сравниваем [исходный код на коммите 0558084](https://github.com/jertel/elastalert2/tree/0558084) и [изменения до версии 1.1 включительно](https://github.com/ildarmf/elastalert3/compare/0558084...a7f3e67).
+Сравниваем [исходный код на коммите 0558084](https://github.com/jertel/elastalert2/tree/0558084) и [изменения до версии 1.1 включительно](https://github.com/ildarmf/elastalert3/compare/08537c15ef...166c79bc38).
 
 | Область | Исходный ElastAlert 2 | ElastAlert3 1.1 |
 | --- | --- | --- |
