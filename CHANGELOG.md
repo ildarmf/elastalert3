@@ -2,7 +2,7 @@
 
 **English** · [Русский](CHANGELOG.ru.md) · [README](README.md)
 
-These versions refer to the ElastAlert3 fork. Dates show when the code was merged into the fork's master branch. The original ElastAlert 2 history follows below.
+These versions refer to ElastAlert3. Dates show when the code was merged into the fork's master branch. The original ElastAlert 2 history follows below.
 
 ## 1.3 · Event grouping and writeback compatibility (unreleased)
 
@@ -11,7 +11,7 @@ These versions refer to the ElastAlert3 fork. Dates show when the code was merge
 
 ## 1.2 · Queue management and optional expiry
 
-Merged 2026-12-18 · [PR #4](https://github.com/ildarmf/elastalert2/pull/4) · [Changes since 1.1](https://github.com/ildarmf/elastalert2/compare/a7f3e67...064e944)
+Merged 2026-12-18 · [PR #4](https://github.com/ildarmf/elastalert2/pull/4) · [Changes since 1.1](https://github.com/ildarmf/elastalert3/compare/a7f3e67...064e944)
 
 ### Added
 
@@ -25,7 +25,7 @@ Merged 2026-12-18 · [PR #4](https://github.com/ildarmf/elastalert2/pull/4) · [
 
 ## 1.1 · Persistent Telegram delivery
 
-Merged 2026-12-17 · [PR #2](https://github.com/ildarmf/elastalert2/pull/2) · [Changes since 1.0](https://github.com/ildarmf/elastalert2/compare/99c93a0...a7f3e67) · [Bilingual documentation in PR #3](https://github.com/ildarmf/elastalert2/pull/3)
+Merged 2026-12-17 · [PR #2](https://github.com/ildarmf/elastalert2/pull/2) · [Changes since 1.0](https://github.com/ildarmf/elastalert3/compare/99c93a0...a7f3e67) · [Bilingual documentation in PR #3](https://github.com/ildarmf/elastalert2/pull/3)
 
 ### Added
 
@@ -45,7 +45,7 @@ Direct delivery remains the default. Use one consumer per SQLite file and protec
 
 ## 1.0 · Telegram timeouts and retries
 
-Merged 2026-12-17 · [PR #1](https://github.com/ildarmf/elastalert2/pull/1) · [Changes from ElastAlert 2](https://github.com/ildarmf/elastalert2/compare/0558084...99c93a0)
+Merged 2026-12-17 · [PR #1](https://github.com/ildarmf/elastalert2/pull/1) · [Changes from ElastAlert 2](https://github.com/ildarmf/elastalert3/compare/0558084...99c93a0)
 
 ### Added and fixed
 

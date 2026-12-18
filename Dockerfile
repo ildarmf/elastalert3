@@ -19,6 +19,7 @@ RUN groupadd -g "${GID}" "${USERNAME}" && \
     useradd -u "${UID}" -g "${GID}" -M -b /opt -s /sbin/nologin "${USERNAME}" && \
     install -d -m 0700 -o "${UID}" -g "${GID}" /var/lib/elastalert
 
+COPY --from=source /src/LICENSE /usr/share/doc/elastalert3/LICENSE
 WORKDIR /opt/elastalert
 RUN <<'SH'
 set -eu
@@ -38,6 +39,6 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     --mount=type=bind,from=source,source=/src,target=/src,rw \
     python -m pip install --no-compile --no-deps /src && python -m pip check
 
-LABEL org.opencontainers.image.source="https://github.com/ildarmf/elastalert2"
+LABEL org.opencontainers.image.source="https://github.com/ildarmf/elastalert3"
 USER ${USERNAME}
 ENTRYPOINT ["/opt/elastalert/run.sh"]

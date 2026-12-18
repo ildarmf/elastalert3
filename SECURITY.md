@@ -1,24 +1,8 @@
-# Security Policy
+# Security / Безопасность
 
-## Supported Versions
+[Report vulnerabilities privately](https://github.com/ildarmf/elastalert3/security/advisories/new).
+Include the version, impact and reproduction steps. Remove passwords, bot tokens and customer data.
 
-Due to the small team maintaining this project only the latest release is supported. However, 
-breaking changes are rare with this project's releases and so typically there should be no
-reason to not upgrade to the latest release.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| >= 2.22 | :white_check_mark: |
-| <= 2.21  | :x:                |
-| 1.x     | :x:                |
-
-
-## Reporting a Vulnerability
-
-If you believe you've found an urgent vulnerability, please send an email to 
-security@elastalert.com with sufficient information to reproduce the problem.
-
-A response can be expected within 24 hours, however there may be situations
-where a response may take a couple of days. If no response is received within 2-3 
-days there may be an issue with email transmission. The secondary contact 
-method is to send the project maintainer a direct message on [LinkedIn](https://www.linkedin.com/in/jertel/). 
+[Сообщить об уязвимости приватно](https://github.com/ildarmf/elastalert3/security/advisories/new).
+Укажите версию, последствия и шаги воспроизведения. Удалите пароли, токены и
+данные пользователей. Не публикуйте подробности уязвимости в открытых задачах.

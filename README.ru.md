@@ -1,10 +1,27 @@
 # ElastAlert3 1.3
 
+[![CI](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml/badge.svg)](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml)
+
 [English](README.md) · **Русский** · [Журнал изменений](CHANGELOG.ru.md) · [Исходный README ElastAlert 2](README.upstream.md)
 
-ElastAlert3 — форк [ElastAlert 2](https://github.com/jertel/elastalert2) с доработками доставки в Telegram. Поиск событий в Elasticsearch и OpenSearch работает по прежним правилам. В версии 1.1 можно включить очередь SQLite. Тогда правило сохраняет уведомление на диске, а отправкой занимается отдельная задача.
+ElastAlert3 — самостоятельный проект на основе [ElastAlert 2](https://github.com/jertel/elastalert2) с доработками доставки в Telegram. Поиск событий в Elasticsearch и OpenSearch работает по прежним правилам. В версии 1.1 можно включить очередь SQLite. Тогда правило сохраняет уведомление на диске, а отправкой занимается отдельная задача.
 
 Например, Telegram просит подождать 42 секунды. Обработчик сохраняет время следующей попытки и оставляет самое старое сообщение первым в очереди чата. В другие чаты можно продолжать отправку. Если база находится на постоянном томе, после перезапуска контейнера сохранятся и сообщение, и пауза.
+
+## Быстрый старт
+
+Используйте отдельное виртуальное окружение. У ElastAlert3 и ElastAlert 2 совпадают имена Python-модуля и команд. Имена YAML-правил и команды `elastalert` сохраняются.
+
+```bash
+git clone https://github.com/ildarmf/elastalert3.git
+cd elastalert3
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+elastalert --help
+```
+
+Начните с [примера конфигурации](examples/config.yaml.example). Перед обновлением проверьте схему служебного индекса ниже. См. [историю проекта](UPSTREAM.md), [проверки и выпуск версий](CONTRIBUTING.md) и [сообщения об уязвимостях](SECURITY.md). Унаследованные Helm-чарт и руководства исходного проекта пока относятся к ElastAlert 2.
 
 ## Группировка повторяющихся событий в 1.3
 
@@ -88,7 +105,7 @@ telegram_outbox_max_age:
 
 ## Что изменилось
 
-Сравниваем [исходный код на коммите 0558084](https://github.com/jertel/elastalert2/tree/0558084) и [изменения до версии 1.1 включительно](https://github.com/ildarmf/elastalert2/compare/0558084...a7f3e67).
+Сравниваем [исходный код на коммите 0558084](https://github.com/jertel/elastalert2/tree/0558084) и [изменения до версии 1.1 включительно](https://github.com/ildarmf/elastalert3/compare/0558084...a7f3e67).
 
 | Область | Исходный ElastAlert 2 | ElastAlert3 1.1 |
 | --- | --- | --- |

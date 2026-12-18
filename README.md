@@ -1,10 +1,27 @@
 # ElastAlert3 1.3
 
+[![CI](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml/badge.svg)](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml)
+
 **English** · [Changelog](CHANGELOG.md) · [Русский](README.ru.md) · [Original ElastAlert 2 README](README.upstream.md)
 
-ElastAlert3 is a fork of [ElastAlert 2](https://github.com/jertel/elastalert2) focused on Telegram delivery. It uses the same rule engine to find events in Elasticsearch or OpenSearch. Version 1.1 adds an optional SQLite queue so a rule can hand off an alert before contacting Telegram.
+ElastAlert3 is an independently maintained derivative of [ElastAlert 2](https://github.com/jertel/elastalert2) focused on Telegram delivery. It uses the same rule engine to find events in Elasticsearch or OpenSearch. Version 1.1 adds an optional SQLite queue so a rule can hand off an alert before contacting Telegram.
 
 If Telegram asks a chat to wait 42 seconds, the sender records the delay and keeps that chat's oldest message first. Other chats remain eligible. With the queue on persistent storage, restarting the container preserves both the message and the delay.
+
+## Getting started
+
+Use a dedicated environment. ElastAlert3 shares the Python module and command names with ElastAlert 2. Existing YAML rules and the `elastalert` CLI keep their names.
+
+```bash
+git clone https://github.com/ildarmf/elastalert3.git
+cd elastalert3
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+elastalert --help
+```
+
+Start with [the sample configuration](examples/config.yaml.example). Review the writeback mapping below before upgrading. See [project history](UPSTREAM.md), [CI and releases](CONTRIBUTING.md) and [security reporting](SECURITY.md). The inherited Helm chart and upstream guides still target ElastAlert 2.
 
 ## Group repeating events in 1.3
 
@@ -87,7 +104,7 @@ Start 1.2 once to upgrade an existing 1.1 database before using the CLI.
 
 ## What changed
 
-The comparison uses [the original code at 0558084](https://github.com/jertel/elastalert2/tree/0558084) and [the changes through 1.1](https://github.com/ildarmf/elastalert2/compare/0558084...a7f3e67).
+The comparison uses [the original code at 0558084](https://github.com/jertel/elastalert2/tree/0558084) and [the changes through 1.1](https://github.com/ildarmf/elastalert3/compare/0558084...a7f3e67).
 
 | Area | ElastAlert 2 at the baseline | ElastAlert3 1.1 |
 | --- | --- | --- |

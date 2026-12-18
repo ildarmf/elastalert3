@@ -7,18 +7,18 @@ from setuptools import setup
 
 base_dir = os.path.dirname(__file__)
 setup(
-    name='elastalert2',
-    version='2.32.0',
-    description='Automated rule-based alerting for Elasticsearch',
+    name='elastalert3',
+    version='1.3',
+    description='Elasticsearch and OpenSearch alerts with durable Telegram delivery',
     long_description=open('README.md').read(),
     long_description_content_type="text/markdown",
-    url="https://github.com/jertel/elastalert2",
+    url="https://github.com/ildarmf/elastalert3",
     setup_requires='setuptools',
     license='Apache 2.0',
     project_urls={
-        "Documentation": "https://elastalert2.readthedocs.io",
-        "Source Code": "https://github.com/jertel/elastalert2",
-        "Discussion Forum": "https://github.com/jertel/elastalert2/discussions",
+        "Documentation": "https://github.com/ildarmf/elastalert3#readme",
+        "Source Code": "https://github.com/ildarmf/elastalert3",
+        "Issue Tracker": "https://github.com/ildarmf/elastalert3/issues",
     },
     classifiers=[
         'Programming Language :: Python :: 3.12',
