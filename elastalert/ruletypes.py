@@ -285,9 +285,83 @@ class FrequencyRule(RuleType):
 class AnyRule(RuleType):
     """ A rule that will match on any input data """
 
+    def __init__(self, rules, args=None):
+        super().__init__(rules, args)
+        config = rules.get('deduplication', {})
+        if not isinstance(config, dict) or not isinstance(config.get('enabled', False), bool):
+            raise EAException('deduplication must be a mapping with a boolean enabled flag')
+        self.batch = None
+        if not config.get('enabled'):
+            return
+        self.fields = config.get('fields')
+        self.fold = config.get('case_insensitive_fields', [])
+        self.threshold = config.get('threshold')
+        if (not isinstance(self.fields, list) or not self.fields or
+                not all(isinstance(key, str) and key.strip() for key in self.fields) or
+                not isinstance(self.fold, list) or any(key not in self.fields for key in self.fold)):
+            raise EAException('deduplication needs nonempty fields and case_insensitive_fields must be a subset')
+        if type(self.threshold) is not int or self.threshold < 2:
+            raise EAException('deduplication.threshold must be an integer >= 2')
+        try:
+            self.window = datetime.timedelta(**config['timeframe'])
+        except (KeyError, TypeError, OverflowError, ValueError) as exc:
+            raise EAException('Invalid deduplication.timeframe') from exc
+        if self.window <= datetime.timedelta(0):
+            raise EAException('deduplication.timeframe must be positive')
+        self.batch = []
+        if 'include' in rules and '*' not in rules['include']:
+            rules['include'].extend(key for key in self.fields if key not in rules['include'])
+
     def add_data(self, data):
-        for datum in data:
-            self.add_match(datum)
+        if self.batch is None:
+            for datum in data:
+                self.add_match(datum)
+        else:
+            self.batch.extend(data)
+
+    def group_key(self, event):
+        values = []
+        for field in self.fields:
+            value = lookup_es_key(event, field)
+            if not isinstance(value, (str, int, float, bool)) or value == '':
+                return None
+            if field in self.fold and isinstance(value, str):
+                value = value.casefold()
+            values.append((type(value), value))
+        return tuple(values)
+
+    def garbage_collect(self, timestamp):
+        # Flush after the final scroll page, before the runner commits its checkpoint.
+        if not self.batch:
+            return
+        ts = self.rules['timestamp_field']
+        groups = {}
+        for event in sorted(self.batch, key=lambda row: row[ts]):
+            key = self.group_key(event)
+            if key is None:
+                self.add_match(event.copy())
+                continue
+            group = groups.setdefault(key, [])
+            if group and event[ts] - group[0][ts] >= self.window:
+                self.emit_group(group, ts)
+                group.clear()
+            group.append(event)
+        for group in groups.values():
+            self.emit_group(group, ts)
+        self.batch.clear()
+
+    def emit_group(self, group, ts):
+        if len(group) < self.threshold:
+            for event in group:
+                self.add_match(event.copy())
+            return
+        example = group[0].copy()
+        example['deduplication_summary'] = {
+            'count': len(group),
+            'first': dt_to_ts(group[0][ts]),
+            'last': dt_to_ts(group[-1][ts]),
+        }
+        self.add_match(example)
 
 
 class EventWindow(object):

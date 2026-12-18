@@ -435,6 +435,8 @@ class RulesLoader(object):
         if 'include_fields' in rule and rule['include_fields'] is not None and type(rule['include_fields']) != list:
             raise EAException('include_fields option must be a list')
 
+        if 'deduplication' in rule and rule['type'] != 'any':
+            raise EAException('deduplication is supported only for type: any')
         raw_query_key = rule.get('query_key')
         if isinstance(raw_query_key, list):
             if len(raw_query_key) > 1:

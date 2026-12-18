@@ -1,10 +1,40 @@
-# ElastAlert3 1.2
+# ElastAlert3 1.3
 
 **English** · [Changelog](CHANGELOG.md) · [Русский](README.ru.md) · [Original ElastAlert 2 README](README.upstream.md)
 
 ElastAlert3 is a fork of [ElastAlert 2](https://github.com/jertel/elastalert2) focused on Telegram delivery. It uses the same rule engine to find events in Elasticsearch or OpenSearch. Version 1.1 adds an optional SQLite queue so a rule can hand off an alert before contacting Telegram.
 
 If Telegram asks a chat to wait 42 seconds, the sender records the delay and keeps that chat's oldest message first. Other chats remain eligible. With the queue on persistent storage, restarting the container preserves both the message and the delay.
+
+## Group repeating events in 1.3
+
+Add these settings to an existing rule. Grouping is off by default and works only with `type: any`.
+
+```yaml
+type: any
+run_every: {minutes: 5}
+buffer_time: {minutes: 6}
+realert: {minutes: 0}
+deduplication:
+  enabled: true
+  timeframe: {minutes: 5}
+  threshold: 100
+  fields: [kubernetes.labels.component, "@l", "@m"]
+  case_insensitive_fields: ["@l"]
+```
+
+Each completed query segment includes all its scroll pages. For each key the window starts at the earliest event. An event exactly five minutes later starts a new window. The rule emits 1–99 events individually. At 100 or more it emits the first event with `deduplication_summary.count`, `.first` and `.last`. Use these fields in your notification template. For example, `{{ _data.get('deduplication_summary', {}).get('count', 1) }}` shows the number of events.
+
+The example ignores case only for severity. Missing, empty or non-scalar keys pass through individually. The threshold must be at least two. The engine buffers events in memory until the segment ends. It never merges groups across segments or runs. Match the polling interval to the window and allow for the polling delay. Normal alert suppression still applies.
+
+### Upgrading writeback indices
+
+New aggregate documents store a prefixed string such as `k:123` in `aggregation_key_v2`. On an existing index add this keyword mapping before rollout, replacing `elastalert2` with your writeback index. Existing pending groups remain discoverable via a lenient lookup on `aggregation_key`. Keep the old field and update dashboards that use it. Wait for pending groups to drain before downgrading.
+
+```http
+PUT elastalert2/_mapping
+{"properties":{"aggregation_key_v2":{"type":"keyword"}}}
+```
 
 ## Build from source
 

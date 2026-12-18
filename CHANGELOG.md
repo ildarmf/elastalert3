@@ -4,9 +4,10 @@
 
 These versions refer to the ElastAlert3 fork. Dates show when the code was merged into the fork's master branch. The original ElastAlert 2 history follows below.
 
-## Unreleased
+## 1.3 · Event grouping and writeback compatibility (unreleased)
 
-No changes yet.
+- Added opt-in grouping for `type: any` with configurable fields, case folding, window and threshold.
+- Isolated numeric and IP aggregation keys from legacy numeric mappings. Pending groups can still be recovered after a restart.
 
 ## 1.2 · Queue management and optional expiry
 

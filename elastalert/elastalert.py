@@ -1739,7 +1739,15 @@ class ElastAlerter(object):
                                               {'term': {'alert_sent': 'false'}}],
                                      'must_not': [{'exists': {'field': 'aggregate_id'}}]}}}
         if aggregation_key_value:
-            query['filter']['bool']['must'].append({'term': {'aggregation_key': aggregation_key_value}})
+            # Older indices may map aggregation_key as long. A lenient lookup
+            # keeps pending legacy groups visible even when the new key is an IP.
+            query['filter']['bool']['must'].append({'bool': {
+                'minimum_should_match': 1,
+                'should': [
+                    {'term': {'aggregation_key_v2': 'k:' + str(aggregation_key_value)}},
+                    {'match': {'aggregation_key': {'query': aggregation_key_value, 'lenient': True}}},
+                ],
+            }})
         query = {'query': {'bool': query}}
         query['sort'] = {'alert_time': {'order': 'desc'}}
         try:
@@ -1777,7 +1785,7 @@ class ElastAlerter(object):
                     alert_time = ts_to_dt(pending_alert['_source']['alert_time'])
                     rule['aggregate_alert_time'][aggregation_key_value] = alert_time
                     agg_id = pending_alert['_id']
-                    rule['current_aggregate_id'] = {aggregation_key_value: agg_id}
+                    rule['current_aggregate_id'][aggregation_key_value] = agg_id
                     elastalert_logger.info(
                         'Adding alert for %s to aggregation(id: %s, aggregation_key: %s), next alert at %s' % (
                             rule['name'],
@@ -1828,7 +1836,8 @@ class ElastAlerter(object):
             if agg_id:
                 alert_body['aggregate_id'] = agg_id
             if aggregation_key_value:
-                alert_body['aggregation_key'] = aggregation_key_value
+                # Prefix numeric-looking strings even on dynamically mapped existing indices.
+                alert_body['aggregation_key_v2'] = 'k:' + str(aggregation_key_value)
             res = self.writeback('elastalert', alert_body, rule)
 
             # If new aggregation, save _id
