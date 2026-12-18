@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!setup.py
+!setup.cfg
+!README.md
+!LICENSE
+!elastalert/
+!elastalert/**
+**/__pycache__/
+**/*.pyc

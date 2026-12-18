@@ -6,6 +6,15 @@ ElastAlert3 is a fork of [ElastAlert 2](https://github.com/jertel/elastalert2) f
 
 If Telegram asks a chat to wait 42 seconds, the sender records the delay and keeps that chat's oldest message first. Other chats remain eligible. With the queue on persistent storage, restarting the container preserves both the message and the delay.
 
+## Build from source
+
+Run these commands from the repository root with Docker BuildKit. The image installs dependencies from `requirements.txt` in a separate layer. Changes to application code reuse that layer. The runtime image omits curl, jq and the compiler toolchain. Check any custom command alerts that call external programs.
+
+```bash
+docker buildx build --load -t elastalert3:local .
+docker run --rm --entrypoint elastalert-queue elastalert3:local --help
+```
+
 ## Queue management in 1.2
 
 Run these commands in the service working directory. In Docker, use
