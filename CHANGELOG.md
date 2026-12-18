@@ -4,10 +4,13 @@
 
 These versions refer to ElastAlert3. Dates show when the code was merged into the fork's master branch. The original ElastAlert 2 history follows below.
 
-## 1.3 · Event grouping and writeback compatibility (unreleased)
+## 1.3 · Event grouping and writeback compatibility
 
 - Added opt-in grouping for `type: any` with configurable fields, case folding, window and threshold.
 - Isolated numeric and IP aggregation keys from legacy numeric mappings. Pending groups can still be recovered after a restart.
+- ElastAlert3 now has its own repository, Python distribution, Docker build and GitHub Actions. The Python module and CLI names are unchanged.
+
+**Upgrade** — Install in a separate environment. Add `aggregation_key_v2` as a keyword to existing writeback indices before switching versions. Keep the old field and SQLite volume. [Setup and migration](https://github.com/ildarmf/elastalert3/blob/v1.3/README.md).
 
 ## 1.2 · Queue management and optional expiry
 
