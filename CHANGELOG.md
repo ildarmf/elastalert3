@@ -4,7 +4,7 @@
 
 These versions refer to ElastAlert3. Dates show when the code was merged into the fork's master branch. The original ElastAlert 2 history follows below.
 
-## 1.4 · Isolate audit mapping failures (unreleased)
+## 1.4 · Isolate audit mapping failures
 
 A mapping rejection for one acknowledged Telegram job now postpones only that
 job. Audit records for other routes can be written in the same batch.

@@ -1,4 +1,4 @@
-# ElastAlert3 1.3
+# ElastAlert3 1.4
 
 [![CI](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml/badge.svg)](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml)
 
@@ -8,7 +8,7 @@ ElastAlert3 — самостоятельный проект на основе [E
 
 Например, Telegram просит подождать 42 секунды. Обработчик сохраняет время следующей попытки и оставляет самое старое сообщение первым в очереди чата. В другие чаты можно продолжать отправку. Если база находится на постоянном томе, после перезапуска контейнера сохранятся и сообщение, и пауза.
 
-Версия 1.4 готовится к выпуску. Ошибки mapping изолируются для каждого задания, при недоступности Elasticsearch сохраняется общая пауза. Последний опубликованный релиз — [v1.3](https://github.com/ildarmf/elastalert3/releases/tag/v1.3).
+В версии 1.4 ошибки mapping изолируются для каждого задания, при недоступности Elasticsearch сохраняется общая пауза. [Описание релиза v1.4](https://github.com/ildarmf/elastalert3/releases/tag/v1.4).
 
 ## Быстрый старт
 

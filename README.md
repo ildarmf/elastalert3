@@ -1,4 +1,4 @@
-# ElastAlert3 1.3
+# ElastAlert3 1.4
 
 [![CI](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml/badge.svg)](https://github.com/ildarmf/elastalert3/actions/workflows/ci.yml)
 
@@ -8,7 +8,7 @@ ElastAlert3 is an independently maintained derivative of [ElastAlert 2](https://
 
 If Telegram asks a chat to wait 42 seconds, the sender records the delay and keeps that chat's oldest message first. Other chats remain eligible. With the queue on persistent storage, restarting the container preserves both the message and the delay.
 
-Version 1.4 is in development. It isolates per-document audit mapping failures while retaining shared backoff for Elasticsearch outages. The latest published release remains [v1.3](https://github.com/ildarmf/elastalert3/releases/tag/v1.3).
+Version 1.4 isolates per-document audit mapping failures while retaining shared backoff for Elasticsearch outages. [Release notes for v1.4](https://github.com/ildarmf/elastalert3/releases/tag/v1.4).
 
 ## Getting started
 
