@@ -4,6 +4,14 @@
 
 These versions refer to ElastAlert3. Dates show when the code was merged into the fork's master branch. The original ElastAlert 2 history follows below.
 
+## 1.4 · Isolate audit mapping failures (unreleased)
+
+A mapping rejection for one acknowledged Telegram job now postpones only that
+job. Audit records for other routes can be written in the same batch.
+Cluster outages retain the shared retry backoff. Jobs remain in SQLite until
+their audit records are saved. Already acknowledged messages are not resent.
+No SQLite schema or YAML changes are required.
+
 ## 1.3 · Event grouping and writeback compatibility
 
 - Added opt-in grouping for `type: any` with configurable fields, case folding, window and threshold.
