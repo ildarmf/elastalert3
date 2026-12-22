@@ -8,7 +8,7 @@ from setuptools import setup
 base_dir = os.path.dirname(__file__)
 setup(
     name='elastalert3',
-    version='1.3',
+    version='1.4',
     description='Elasticsearch and OpenSearch alerts with durable Telegram delivery',
     long_description=open('README.md').read(),
     long_description_content_type="text/markdown",

@@ -8,6 +8,8 @@ ElastAlert3 is an independently maintained derivative of [ElastAlert 2](https://
 
 If Telegram asks a chat to wait 42 seconds, the sender records the delay and keeps that chat's oldest message first. Other chats remain eligible. With the queue on persistent storage, restarting the container preserves both the message and the delay.
 
+Version 1.4 is in development. It isolates per-document audit mapping failures while retaining shared backoff for Elasticsearch outages. The latest published release remains [v1.3](https://github.com/ildarmf/elastalert3/releases/tag/v1.3).
+
 ## Getting started
 
 Use a dedicated environment. ElastAlert3 shares the Python module and command names with ElastAlert 2. Existing YAML rules and the `elastalert` CLI keep their names.
